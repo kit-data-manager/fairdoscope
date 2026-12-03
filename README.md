@@ -30,7 +30,20 @@ contents of a PID record and a graphical representation of related FAIR DOs.
 
 ## How to start
 
-FAIR-DOscope is implemented as single Web page. It can be viewed in any Web browser by opening `index.html` locally. 
+### New version (Next.js)
+
+A rewrite with light/dark mode, a responsive layout and an extensible type detection system lives in
+[`fairdoscope-next`](fairdoscope-next/README.md). It keeps all features of the original and can be built as a static site:
+
+```bash
+cd fairdoscope-next
+npm install
+npm run dev     # or: npm run build, then host ./out
+```
+
+### Original version
+
+The original FAIR-DOscope is implemented as single Web page. It can be viewed in any Web browser by opening `index.html` locally. 
 However, it is also possible to run the tool using an arbitrary Web server for public access from the internet. In case
 you want to try FAIR-DOscope out just now, just continue to the project's [GitHub Pages](https://kit-data-manager.github.io/fairdoscope/)
 to see it running.
