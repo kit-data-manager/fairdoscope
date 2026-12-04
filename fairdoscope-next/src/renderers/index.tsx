@@ -6,7 +6,7 @@ import { PidPreview } from "@/components/pid-preview";
 import { DurationPreview, JsonPreview, LocalePreview } from "@/components/pid-widgets";
 import { parseDate } from "@/lib/typing/dates";
 import { isSpdxLicenseUrl } from "@/lib/typing/detect";
-import { knownProfiles } from "@/lib/typing/known-types";
+import {knownProfiles, knownValues} from "@/lib/typing/known-types";
 import { handleUrl } from "@/lib/typing/pid-utils";
 import { inspectPid, resolveTypeInfo } from "@/lib/typing/inspect";
 import type { PidInspection } from "@/lib/types";
@@ -33,7 +33,8 @@ export interface ValueRendererProps {
 const linkClass = "inline-flex items-center gap-1 break-all text-accent hover:underline";
 
 function TextValue({ value }: ValueRendererProps) {
-  return <span className="break-words">{stringifyValue(value)}</span>;
+  const text = stringifyValue(value);
+  return <span className="break-words">{stringifyValue(knownValues[text] ? knownValues[text].name : text)}</span>;
 }
 
 function UrlValue({ value }: ValueRendererProps) {
@@ -153,11 +154,13 @@ function HandleValue({ value, type, onResolve }: ValueRendererProps) {
     };
   }, [pid]);
 
+  const text = knownValues[pid] ? knownValues[pid].name : pid;
+
   if (!inspection) {
     return (
       <span className="inline-flex items-center gap-1 break-all text-muted">
         <Loader2 className="size-3 animate-spin" aria-hidden />
-        {pid}
+        {text}
       </span>
     );
   }
@@ -169,7 +172,7 @@ function HandleValue({ value, type, onResolve }: ValueRendererProps) {
         className={`${linkClass} cursor-pointer text-left`}
         title="Load this FAIR Digital Object"
       >
-        {pid}
+        {text}
         <RefreshCw className="size-3 shrink-0" aria-hidden />
       </button>
     );
@@ -177,7 +180,7 @@ function HandleValue({ value, type, onResolve }: ValueRendererProps) {
   const href = inspection !== "error" && inspection.kind === "type" ? `${handleUrl(pid)}?locatt=view:ui` : handleUrl(pid);
   return (
     <a href={href} target="_blank" rel="noreferrer noopener" className={linkClass}>
-      {pid}
+      {text}
       <ExternalLink className="size-3 shrink-0" aria-hidden />
       <span className="sr-only">{type}</span>
     </a>

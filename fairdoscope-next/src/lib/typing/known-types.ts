@@ -15,6 +15,10 @@ export interface KnownProfile {
   color: string;
 }
 
+export interface KnownValue {
+  name: string;
+}
+
 export const FDO_PROFILE_KEY = "21.T11148/076759916209e5d62bd5";
 export const DOIP_SERVICE_KEY = "0.TYPE/DOIPService";
 export const DEFAULT_PROFILE_COLOR = "#e5484d";
@@ -49,7 +53,7 @@ export const knownTypes: Record<string, KnownType> = {
 
   // AI
   "21.T11148/59071da0d09ae46f1126": t("label", "tag", "url"),
-  "21.T11148/bca3915764ce207253f5": t("imageFormat", "image", "text"),
+  "21.T11148/bca3915764ce207253f5": t("imageMIMEType", "image", "text"),
   "21.T11148/49330041ca5fddf9af92": t("schemaLocation", "schema", "url"),
   "21.T11148/aafd5fb4c7222e2d950a": t("dateCreated", "dateCreated", "date"),
 
@@ -69,9 +73,15 @@ export const knownProfiles: Record<string, KnownProfile> = {
   "21.T11148/b9b76f887845e32d29f7": { name: "HelmholtzKIP", color: "#141B41" },
   "21.T11148/828b74888f3774d97f73": { name: "HelmholtzKIP for Annotation", color: "#306BAC" },
   "21.T11148/863d938d632b53d62d52": { name: "HelmholtzKIP for Multitype", color: "#6F9CEB" },
-  "21.T11148/0e76292794888d4f1fa7": { name: "Image", color: "#73956F" },
-  "21.T11148/91cc47c47bbd1eb8b943": { name: "JSON", color: "#7BAE7F" },
-  "21.T11148/2c3cafa4db3f3e1e51b3": { name: "File", color: "#95D7AE" },
+  "21.T11148/0e76292794888d4f1fa7": { name: "Raster Graphic Image Type KIP", color: "#73956F" },
+  "21.T11148/91cc47c47bbd1eb8b943": { name: "json-file", color: "#7BAE7F" },
+  "21.T11148/2c3cafa4db3f3e1e51b3": { name: "Schema-based Metadata Type Profile", color: "#95D7AE" },
+};
+
+export const knownValues: Record<string, KnownValue> = {
+  "21.T11148/1a1e620666cb1713acde": { name: "ScanningElectronMicroscopy"},
+  "21.T11981/fac82546-f933-4fc9-9a0c-bcd72b33b90f": { name: "Raster Graphic Image"},
+  "21.11152/de2d965b-8941-46f1-b0f0-94e2ca41c18c": { name: "Schema-based Metadata"}
 };
 
 export function profileName(pid: string | undefined): string {
