@@ -83,6 +83,21 @@ describe("detection", () => {
   });
 });
 
+describe("json in strings", () => {
+  const json = "{ \"schemaLocation\": \"https://example.org/s?version=2\", \"schemaVersion\": \"2.0.0\"}";
+
+  it("renders JSON stored in a string as json, also for url-like types", () => {
+    expect(detect(json, { type: "21.T11148/49330041ca5fddf9af92", format: "string" }).renderer).toBe("json");
+    expect(detect("{ \"sha512sum\": \"abc\" }", { type: "21.T11148/82e2503c49209e987740", format: "string" }).renderer).toBe("object");
+    expect(detect("[1,2]", { type: "unknown/type", format: "string" }).renderer).toBe("json");
+  });
+
+  it("leaves other strings alone", () => {
+    expect(detect("{not json}", { type: "unknown/type", format: "string" }).renderer).not.toBe("json");
+    expect(detect("https://example.org", { type: "21.T11148/49330041ca5fddf9af92", format: "string" }).renderer).toBe("url");
+  });
+});
+
 describe("type registry parsing", () => {
   it("parses 10320/loc xml", () => {
     const xml = `<locations><location href="https://a/json" weight="0" view="json" /><location href='https://a/ui' weight="1" view='ui'/></locations>`;

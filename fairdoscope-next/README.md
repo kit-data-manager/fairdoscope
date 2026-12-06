@@ -94,6 +94,7 @@ Built-in detectors, in priority order:
 | 5 | `known-profile` | value is a profile PID in `knownProfiles`, shown by name |
 | 10 | `known-type` | `knownTypes` table |
 | 20 | `structured-value` | non-string values become JSON |
+| 25 | `json-string` | string holds a JSON object or array |
 | 30 | `type-registry` | name of the type in the data type registry (e.g. license, locale, language), only if the value fits |
 | 35 | `date` | string matches a format of `src/lib/typing/dates.ts` (see below) |
 | 40 | `pid-component` | the offline `quickCheck()` heuristics of pid-component (ORCID, DOI, ROR, dates, durations, ...) |
@@ -119,6 +120,8 @@ In Interactive mode, hovering a value shows which detector decided.
 `parseDate()` in `src/lib/typing/dates.ts` normalises dates to ISO 8601 before they reach pid-component. It accepts ISO 8601 (also with a space instead of `T`), compact forms (`20220605 19:48:04 UTC`, `20220605T194804Z`), day-first numeric dates (`05.06.2022`, `5/6/2022`), English month names (`Sun, 05 Jun 2022 19:48:04 GMT`), zones as `Z`, `UTC`, `+0200` or unambiguous abbreviations (`CET`, `PST`), and Unix epoch seconds or milliseconds. Ambiguous zones such as `IST` and `CST` are rejected. Digit-only values (`20220605`, epoch timestamps) count as dates only if the type is known to be a date, otherwise IDs would be shown as dates. Values without a time zone are shown in the local time of the viewer. The original value is kept in the tooltip.
 
 ## Interface
+
+The graph shows the current FDO and its neighbours within 1 hop by default (switch to 2 hops or all). Clicking a node opens it and moves the focus. The graph does not move when you click: nodes keep their positions, new neighbours appear next to their parent, and the view is only adjusted when something would end up out of sight (use Fit to see everything). Nodes are labelled with the relation and the profile name, e.g. `hasMetadata: HelmholtzKIP for Annotation`. FDOs you opened earlier stay visible, dimmed, when they are outside of the focus. Hovering a node highlights its neighbours, the legend entries for relations toggle those links, and the toolbar has Fit, Reset (forget the trail, keep the current FDO and its neighbours) and fullscreen.
 
 The FDO Badge, PID Component and Messages cards are collapsed by default and open on demand. The Messages header shows the message count and the number of errors.
 

@@ -78,6 +78,20 @@ const SPDX_URL = /^https?:\/\/spdx\.org\/licenses\/[\w.\-+]+\/?$/i;
 const SPDX_ID = /^(?=.*[A-Za-z])[\w.\-+]{1,60}$/;
 const LOCALE = /^[a-zA-Z]{2}(-[A-Z]{2})?$/;
 
+/** True for strings holding a JSON object or array, e.g. `{ "sha512sum": "..." }`. */
+export function isJsonContainer(value: string): boolean {
+  const text = value.trim();
+  const braces = text.startsWith("{") && text.endsWith("}");
+  const brackets = text.startsWith("[") && text.endsWith("]");
+  if (!braces && !brackets) return false;
+  try {
+    const parsed: unknown = JSON.parse(text);
+    return parsed !== null && typeof parsed === "object";
+  } catch {
+    return false;
+  }
+}
+
 export function isSpdxLicenseUrl(value: string): boolean {
   return SPDX_URL.test(value);
 }
@@ -134,8 +148,9 @@ registerDetector({
   detect(value, ctx) {
     const known = knownTypes[ctx.type];
     if (!known) return undefined;
-    // Structured values cannot be rendered by link/text renderers.
-    if (typeof value !== "string" && known.renderer !== "object") return { renderer: "json" };
+    // Structured values (also JSON stored in a string) cannot be rendered by link/text renderers.
+    const structured = typeof value !== "string" ? true : isJsonContainer(value);
+    if (structured && known.renderer !== "object" && known.renderer !== "json") return { renderer: "json" };
     return { renderer: known.renderer };
   },
 });
@@ -144,6 +159,12 @@ registerDetector({
   id: "structured-value",
   priority: 20,
   detect: (value) => (typeof value !== "string" ? { renderer: "json" } : undefined),
+});
+
+registerDetector({
+  id: "json-string",
+  priority: 25,
+  detect: (value) => (typeof value === "string" && isJsonContainer(value) ? { renderer: "json" } : undefined),
 });
 
 registerDetector({

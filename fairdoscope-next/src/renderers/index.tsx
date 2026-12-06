@@ -90,7 +90,6 @@ function LocaleValue({ value }: ValueRendererProps) {
 
 /** Small flat objects stay inline; anything bigger gets the collapsible tree viewer. */
 function isCompact(data: unknown): boolean {
-  console.debug("isCompact: ", data);
   if (!data || typeof data !== "object" || Array.isArray(data)) return typeof data !== "object";
   const entries = Object.values(data as Record<string, unknown>);
   return entries.length <= 4 && entries.every((v) => v === null || typeof v !== "object") && JSON.stringify(data).length < 160;
@@ -123,7 +122,8 @@ function ObjectValue({ value, type, onResolve }: ValueRendererProps) {
   let data: unknown = value;
   if (typeof value === "string") {
     try {
-      data = JSON.parse(value);
+      //cope with Python-serialized JSON
+      data = JSON.parse(value.replace(/'/g, '"'));
     } catch {
       return <TextValue value={value} type={type} onResolve={onResolve} />;
     }

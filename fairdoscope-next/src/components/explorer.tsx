@@ -18,7 +18,8 @@ import { cn } from "@/lib/utils";
 const DEFAULT_PID = "21.T11981/6ab464ed-978b-4996-876f-f68ea913a308";
 
 export function Explorer({ initialPid }: { initialPid: string | null }) {
-  const { log, current, graph, loading, history, search, resolveChild, clearHistory } = useExplorer(initialPid);
+  const { log, current, graph, visited, loading, history, search, resolveChild, resetGraph, clearHistory } =
+    useExplorer(initialPid);
   const [mode, setMode] = useState<RecordMode>("interactive");
   const errorCount = log.messages.filter((m) => m.level === "error").length;
 
@@ -94,7 +95,13 @@ export function Explorer({ initialPid }: { initialPid: string | null }) {
 
           <div className="space-y-4">
             <Card title="FAIR DO Graph" icon={<Network className="size-4" aria-hidden />}>
-              <FdoGraph data={graph} currentPid={current?.pid ?? null} onSelect={resolveChild} />
+              <FdoGraph
+                graph={graph}
+                currentPid={current?.pid ?? null}
+                visited={visited}
+                onSelect={resolveChild}
+                onReset={resetGraph}
+              />
             </Card>
               <Card title="FDO Badge" icon={<Tag className="size-4" aria-hidden />} collapsible defaultOpen={false}>
                   <BadgePanel pid={current?.pid ?? null} log={log} />

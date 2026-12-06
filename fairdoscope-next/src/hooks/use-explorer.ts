@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { addChild, createGraph, discoverChildren, setNodeProfile } from "@/lib/graph";
+import { addChild, createGraph, discoverChildren, setNodeProfile, trimGraph } from "@/lib/graph";
 import { addToHistory, clearHistory, loadHistory } from "@/lib/history";
 import { normalizePid } from "@/lib/resolvers";
 import { inspectPid, resolveTypeInfo } from "@/lib/typing/inspect";
@@ -15,6 +15,8 @@ export function useExplorer(initialPid: string | null) {
   const [current, setCurrent] = useState<PidInspection | null>(null);
   const [rootPid, setRootPid] = useState<string | null>(null);
   const [graph, setGraph] = useState<GraphData>({ nodes: [], links: [] });
+  /** FDOs shown in the record view during this session; they stay visible (dimmed) in the graph. */
+  const [visited, setVisited] = useState<ReadonlySet<string>>(new Set());
   const [loading, setLoading] = useState(false);
   const [history, setHistory] = useState<string[]>([]);
   const requestId = useRef(0);
@@ -36,7 +38,9 @@ export function useExplorer(initialPid: string | null) {
       if (reset) {
         setRootPid(pid);
         setGraph(createGraph(pid, inspection.profile));
+        setVisited(new Set([pid]));
       } else {
+        setVisited((v) => (v.has(pid) ? v : new Set(v).add(pid)));
         setGraph((g) => setNodeProfile(g, pid, inspection.profile));
       }
       setHistory(addToHistory(pid));
@@ -56,6 +60,14 @@ export function useExplorer(initialPid: string | null) {
 
   const search = useCallback((pid: string) => load(pid, true), [load]);
   const resolveChild = useCallback((pid: string) => load(pid, false), [load]);
+
+  /** Drops everything but the current FDO and its direct neighbours from the graph. */
+  const resetGraph = useCallback(() => {
+    if (!current) return;
+    setGraph((g) => trimGraph(g, current.pid));
+    setVisited(new Set([current.pid]));
+    info("Graph reset to the current FDO.");
+  }, [current, info]);
 
   const clear = useCallback(() => {
     clearHistory();
@@ -77,5 +89,5 @@ export function useExplorer(initialPid: string | null) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return { log, current, rootPid, graph, loading, history, search, resolveChild, clearHistory: clear };
+  return { log, current, rootPid, graph, visited, loading, history, search, resolveChild, resetGraph, clearHistory: clear };
 }

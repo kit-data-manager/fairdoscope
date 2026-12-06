@@ -53,4 +53,21 @@ export interface GraphData {
   links: GraphLink[];
 }
 
+/** A node or link as displayed; `dim` marks the history trail outside the current focus. */
+export interface ViewNode extends GraphNode {
+  dim: boolean;
+}
+
+export interface ViewLink extends GraphLink {
+  dim: boolean;
+}
+
+export interface GraphView {
+  nodes: ViewNode[];
+  links: ViewLink[];
+}
+
+/** How many hops around the current FDO are shown normally. */
+export type GraphDepth = 1 | 2 | "all";
+
 export type MessageLevel = "info" | "error";

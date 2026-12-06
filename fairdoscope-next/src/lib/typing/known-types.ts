@@ -70,7 +70,7 @@ export const knownTypes: Record<string, KnownType> = {
 };
 
 export const knownProfiles: Record<string, KnownProfile> = {
-  "21.T11148/b9b76f887845e32d29f7": { name: "HelmholtzKIP", color: "#141B41" },
+  "21.T11148/b9b76f887845e32d29f7": { name: "HelmholtzKIP", color: "#141E6A" },
   "21.T11148/828b74888f3774d97f73": { name: "HelmholtzKIP for Annotation", color: "#306BAC" },
   "21.T11148/863d938d632b53d62d52": { name: "HelmholtzKIP for Multitype", color: "#6F9CEB" },
   "21.T11148/0e76292794888d4f1fa7": { name: "Raster Graphic Image Type KIP", color: "#73956F" },
@@ -81,7 +81,9 @@ export const knownProfiles: Record<string, KnownProfile> = {
 export const knownValues: Record<string, KnownValue> = {
   "21.T11148/1a1e620666cb1713acde": { name: "ScanningElectronMicroscopy"},
   "21.T11981/fac82546-f933-4fc9-9a0c-bcd72b33b90f": { name: "Raster Graphic Image"},
-  "21.11152/de2d965b-8941-46f1-b0f0-94e2ca41c18c": { name: "Schema-based Metadata"}
+  "21.11152/de2d965b-8941-46f1-b0f0-94e2ca41c18c": { name: "Schema-based Metadata"},
+  "21.T11148/ca9fd0b2414177b79ac2": { name: "application/json"},
+  "21.T11148/010acb220a9c2c8c0ee6": { name: "text/html"}
 };
 
 export function profileName(pid: string | undefined): string {

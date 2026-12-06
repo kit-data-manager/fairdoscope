@@ -61,3 +61,10 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* pid-component sizes itself to 500px by default; keep it inside its table cell. */
+pid-component {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}

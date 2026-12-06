@@ -34,6 +34,7 @@ export function PidPreview({
       levelOfSubcomponents={levelOfSubcomponents}
       openByDefault={openByDefault}
       emphasizeComponent={emphasize}
+      width="100%"
     />
   );
 }
