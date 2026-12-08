@@ -1,8 +1,8 @@
 import type { PidRecord } from "../types";
 import type { Resolver } from "./index";
 
-/** Base URL of a locally running Typed PID Maker (TPM). */
-export const TPM_API = "http://localhost:8090/api/v1/pit/pid/";
+/** Base URL of a Typed PID Maker (TPM) intance. */
+export const TPM_API = "https://d-pid-maker.datamanager.kit.edu/api/v1/pit/pid/";
 
 interface TpmResponse {
   pid?: string;
@@ -12,7 +12,7 @@ interface TpmResponse {
 /** Resolves PIDs starting with `sandboxed` via a local Typed PID Maker instance. */
 export const tpmResolver: Resolver = {
   id: "tpm",
-  label: "Typed PID Maker (localhost:8090)",
+  label: "Typed PID Maker (d-pid-maker.datamanager.kit.edu)",
   matches: (pid) => pid.startsWith("sandboxed"),
   async resolve(pid, signal) {
     const response = await fetch(TPM_API + pid, {
