@@ -7,7 +7,7 @@ import logo from "@/assets/logo.png";
 import { Button } from "./ui";
 
 const APP_NAME = "FAIR-DOscope";
-const APP_VERSION = "0.1.0";
+const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? "development";
 const APP_DESCRIPTION = "Explore the facets of FAIR Digital Objects: resolve PIDs, inspect records and navigate through connected FAIR DOs.";
 const GITHUB_URL = "https://github.com/kit-data-manager/fairdoscope";
 const PRIVACY_URL = "https://www.kit.edu/privacypolicy.php";
