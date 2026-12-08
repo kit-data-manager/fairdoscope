@@ -35,6 +35,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Generate Next.js route types
+        # `tsc` needs the App Router route/route-params types that Next emits into
+        # `.next/types` during typegen, dev or build. Generating them up front makes
+        # the typecheck independent of the build step.
+        run: npx next typegen
+
       - name: Type check
         run: npm run typecheck
 
