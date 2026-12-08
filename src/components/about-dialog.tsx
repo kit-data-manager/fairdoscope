@@ -2,7 +2,7 @@
 
 import { ExternalLink, Info, X } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useRef } from "react";
 import logo from "@/assets/logo.png";
 import { Button } from "./ui";
 
@@ -28,59 +28,52 @@ function ExternalLinkButton({ href, children }: { href: string; children: string
 }
 
 export function AboutDialog() {
-  const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
+  const close = () => dialogRef.current?.close();
 
   return (
     <>
-      <Button variant="ghost" aria-label="About" title="About" onClick={() => setOpen(true)} className="gap-1.5">
+      <Button
+        variant="ghost"
+        aria-label="About"
+        title="About"
+        onClick={() => dialogRef.current?.showModal()}
+        className="gap-1.5"
+      >
         <Info className="size-5" aria-hidden />
         About
       </Button>
 
-      {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="about-title"
-          className="fixed inset-0 z-50 grid place-items-center p-4"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setOpen(false);
-          }}
-        >
-          <div className="absolute inset-0 bg-black/50" aria-hidden />
-          <div className="relative w-full max-w-md rounded-xl border border-border bg-surface p-6 text-center shadow-lg">
-            <div className="flex justify-end">
-              <Button variant="ghost" aria-label="Close" title="Close" onClick={() => setOpen(false)} className="size-9 px-0">
-                <X className="size-5" aria-hidden />
-              </Button>
-            </div>
-
-            <Image src={logo} alt="" width={64} height={64} className="mx-auto rounded-full" />
-
-            <h2 id="about-title" className="mt-3 text-lg font-bold">
-              {APP_NAME}
-            </h2>
-            <p className="mt-2 text-sm text-muted">{APP_DESCRIPTION}</p>
-            <p className="mt-2 text-xs text-muted">Version {APP_VERSION}</p>
-            <p className="mt-2 text-xs text-muted">© 2026 Karlsruhe Institute of Technology (KIT)</p>
-
-            <div className="mt-4 flex gap-2">
-              <ExternalLinkButton href={GITHUB_URL}>GitHub</ExternalLinkButton>
-              <ExternalLinkButton href={PRIVACY_URL}>Privacy</ExternalLinkButton>
-              <ExternalLinkButton href={LEGALS_URL}>Legal</ExternalLinkButton>
-            </div>
-          </div>
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="about-title"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) close();
+        }}
+        className="m-auto w-full max-w-md rounded-xl border border-border bg-surface p-6 text-center text-foreground shadow-lg backdrop:bg-black/50"
+      >
+        <div className="flex justify-end">
+          <Button variant="ghost" aria-label="Close" title="Close" onClick={close} className="size-9 px-0">
+            <X className="size-5" aria-hidden />
+          </Button>
         </div>
-      )}
+
+        <Image src={logo} alt="" width={64} height={64} className="mx-auto rounded-full" />
+
+        <h2 id="about-title" className="mt-3 text-lg font-bold">
+          {APP_NAME}
+        </h2>
+        <p className="mt-2 text-sm text-muted">{APP_DESCRIPTION}</p>
+        <p className="mt-2 text-xs text-muted">Version {APP_VERSION}</p>
+        <p className="mt-2 text-xs text-muted">© 2026 Karlsruhe Institute of Technology (KIT)</p>
+
+        <div className="mt-4 flex gap-2">
+          <ExternalLinkButton href={GITHUB_URL}>GitHub</ExternalLinkButton>
+          <ExternalLinkButton href={PRIVACY_URL}>Privacy</ExternalLinkButton>
+          <ExternalLinkButton href={LEGALS_URL}>Legal</ExternalLinkButton>
+        </div>
+      </dialog>
     </>
   );
 }

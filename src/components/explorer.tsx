@@ -7,7 +7,7 @@ import logo from "@/assets/logo.png";
 import { useExplorer } from "@/hooks/use-explorer";
 import { profileName } from "@/lib/typing/known-types";
 import { BadgePanel, PidComponentPanel } from "./badge-panel";
-import { FdoGraph } from "./fdo-graph";
+import dynamic from "next/dynamic";
 import { MessagesPanel } from "./messages-panel";
 import { RecordTable, type RecordMode } from "./record-table";
 import { AboutDialog } from "./about-dialog";
@@ -17,6 +17,12 @@ import { Card } from "./ui";
 import { cn } from "@/lib/utils";
 
 const DEFAULT_PID = "21.T11981/6ab464ed-978b-4996-876f-f68ea913a308";
+
+// d3 is only needed once the graph is on screen, so keep it out of the first-paint bundle.
+const FdoGraph = dynamic(() => import("./fdo-graph").then((m) => m.FdoGraph), {
+  ssr: false,
+  loading: () => <p className="text-sm text-muted">Loading graph…</p>,
+});
 
 export function Explorer({ initialPid }: { initialPid: string | null }) {
   const { log, current, graph, visited, loading, history, search, resolveChild, resetGraph, clearHistory } =

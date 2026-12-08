@@ -6,9 +6,22 @@ import "./globals.css";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
+const DESCRIPTION =
+  "Explore the facets of FAIR Digital Objects: resolve PIDs, inspect records and navigate the FDO graph.";
+
 export const metadata: Metadata = {
-  title: "FAIR-DOscope",
-  description: "Explore the facets of FAIR Digital Objects: resolve PIDs, inspect records and navigate the FDO graph.",
+  metadataBase: new URL("https://kit-data-manager.github.io/fairdoscope/"),
+  applicationName: "FAIR-DOscope",
+  title: { default: "FAIR-DOscope", template: "%s · FAIR-DOscope" },
+  description: DESCRIPTION,
+  openGraph: {
+    title: "FAIR-DOscope",
+    description: DESCRIPTION,
+    siteName: "FAIR-DOscope",
+    type: "website",
+  },
+  twitter: { card: "summary", title: "FAIR-DOscope", description: DESCRIPTION },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

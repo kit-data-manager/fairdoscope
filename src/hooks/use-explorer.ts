@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { addChild, createGraph, discoverChildren, setNodeProfile, trimGraph } from "@/lib/graph";
+import { clearCache } from "@/lib/cache";
 import { addToHistory, clearHistory, loadHistory } from "@/lib/history";
 import { normalizePid } from "@/lib/resolvers";
 import { inspectPid, resolveTypeInfo } from "@/lib/typing/inspect";
 import type { GraphData, PidInspection } from "@/lib/types";
+import { readUrlPid, writeUrlPid } from "@/lib/url";
 import { useMessages } from "./use-messages";
 
 export type Messages = ReturnType<typeof useMessages>;
@@ -22,14 +24,21 @@ export function useExplorer(initialPid: string | null) {
   const requestId = useRef(0);
   const { info, error: logError } = log;
 
-  /** Loads one FDO into the record view; with `reset` also starts a new graph. */
-  const load = useCallback(async (rawPid: string, reset: boolean) => {
+  /**
+   * Loads one FDO into the record view; with `reset` also starts a new graph.
+   * `url` controls the address bar: "push" for a new search, "replace" for graph
+   * navigation, "none" when the URL already is the source (back/forward).
+   */
+  const load = useCallback(async (rawPid: string, reset: boolean, url: "push" | "replace" | "none" = "replace") => {
     const pid = normalizePid(rawPid);
     if (!pid) return;
     const id = ++requestId.current;
+    if (url !== "none") writeUrlPid(pid, url);
     setLoading(true);
     info(reset ? `Loading FDO from user-provided PID ${pid}` : `Resolving new FDO with PID ${pid}`);
     try {
+      // A user-entered search re-fetches the record instead of reusing a cached result.
+      if (url === "push") clearCache(`record:${pid}`);
       const inspection = await inspectPid(pid);
       if (id !== requestId.current) return;
       if (inspection.kind !== "fdo") logError(`Provided PID ${pid} is no FDO.`);
@@ -58,8 +67,8 @@ export function useExplorer(initialPid: string | null) {
     }
   }, [info, logError]);
 
-  const search = useCallback((pid: string) => load(pid, true), [load]);
-  const resolveChild = useCallback((pid: string) => load(pid, false), [load]);
+  const search = useCallback((pid: string) => load(pid, true, "push"), [load]);
+  const resolveChild = useCallback((pid: string) => load(pid, false, "replace"), [load]);
 
   /** Drops everything but the current FDO and its direct neighbours from the graph. */
   const resetGraph = useCallback(() => {
@@ -83,8 +92,14 @@ export function useExplorer(initialPid: string | null) {
     if (stored.length) info(`Loaded ${stored.length} PIDs from history.`);
     if (initialPid) {
       info(`Loading PID ${initialPid} from query parameter.`);
-      void load(initialPid, true);
+      void load(initialPid, true, "none");
     }
+    const onPop = () => {
+      const pid = readUrlPid();
+      if (pid) void load(pid, true, "none");
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
     // only on mount; later navigation is driven by the search form
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

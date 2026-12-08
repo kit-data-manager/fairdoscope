@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { badgeSnippet, badgeUrl, pidLink } from "../badge";
-import { addToHistory, clearHistory, loadHistory } from "../history";
+import { addToHistory, clearHistory, loadHistory, MAX_HISTORY } from "../history";
 import { addChild, createGraph } from "../graph";
 import { classifyRecord } from "../typing/inspect";
 import { detect, registerDetector } from "../typing/detect";
@@ -180,5 +180,17 @@ describe("history", () => {
 
   it("survives corrupt data", () => {
     expect(loadHistory({ getItem: () => "{not json" })).toEqual([]);
+  });
+
+  it("keeps only the newest entries", () => {
+    const storage = memoryStorage();
+    const pids = Array.from({ length: MAX_HISTORY + 5 }, (_, i) => `p${i}`);
+    expect(addToHistory(pids, storage)).toHaveLength(MAX_HISTORY);
+    expect(loadHistory(storage)).toEqual(pids.slice(-MAX_HISTORY));
+  });
+
+  it("returns the history even if storage rejects the write", () => {
+    const storage = { getItem: () => null, setItem: () => { throw new Error("quota"); } };
+    expect(addToHistory("a", storage)).toEqual(["a"]);
   });
 });

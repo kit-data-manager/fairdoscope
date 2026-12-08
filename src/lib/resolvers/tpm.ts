@@ -1,5 +1,6 @@
 import type { PidRecord } from "../types";
 import type { Resolver } from "./index";
+import { withTimeout } from "./timeout";
 
 /** Base URL of a Typed PID Maker (TPM) intance. */
 export const TPM_API = "https://d-pid-maker.datamanager.kit.edu/api/v1/pit/pid/";
@@ -17,7 +18,7 @@ export const tpmResolver: Resolver = {
   async resolve(pid, signal) {
     const response = await fetch(TPM_API + pid, {
       headers: { Accept: "application/vnd.datamanager.pid.simple+json" },
-      signal,
+      signal: withTimeout(signal),
     });
     if (!response.ok) {
       throw new Error(`Failed to load ${pid} from ${TPM_API}${pid} (${response.status})`);

@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   // static export can be hosted anywhere, e.g. on GitHub Pages.
   output: "export",
   images: { unoptimized: true },
-  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
+  basePath: process.env.BASE_PATH || undefined,
   env: {
     NEXT_PUBLIC_APP_VERSION: pkg.version,
   },

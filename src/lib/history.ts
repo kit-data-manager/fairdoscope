@@ -1,4 +1,5 @@
 const KEY = "fdoHistory";
+export const MAX_HISTORY = 50;
 
 export function loadHistory(storage: Pick<Storage, "getItem"> = localStorage): string[] {
   try {
@@ -9,7 +10,11 @@ export function loadHistory(storage: Pick<Storage, "getItem"> = localStorage): s
   }
 }
 
-/** Adds a PID to the history (no duplicates) and returns the new history. */
+/**
+ * Adds PIDs to the history (no duplicates, newest last, capped at MAX_HISTORY) and
+ * returns the new history. Storage errors (quota, private mode) are ignored so that
+ * they never break loading an FDO.
+ */
 export function addToHistory(
   pids: string | string[],
   storage: Pick<Storage, "getItem" | "setItem"> = localStorage,
@@ -18,8 +23,13 @@ export function addToHistory(
   for (const pid of Array.isArray(pids) ? pids : [pids]) {
     if (pid && !history.includes(pid)) history.push(pid);
   }
-  storage.setItem(KEY, JSON.stringify(history));
-  return history;
+  const capped = history.slice(-MAX_HISTORY);
+  try {
+    storage.setItem(KEY, JSON.stringify(capped));
+  } catch {
+    // not persisted, the in-memory history still works for this session
+  }
+  return capped;
 }
 
 export function clearHistory(storage: Pick<Storage, "removeItem"> = localStorage): void {

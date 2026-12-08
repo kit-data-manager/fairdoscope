@@ -1,5 +1,6 @@
 import type { PidRecord, PidValue } from "../types";
 import type { Resolver } from "./index";
+import { withTimeout } from "./timeout";
 
 export const HANDLE_API = "https://hdl.handle.net/api/handles/";
 
@@ -20,7 +21,7 @@ export const handleResolver: Resolver = {
   label: "Handle System (hdl.handle.net)",
   matches: () => true,
   async resolve(pid, signal) {
-    const response = await fetch(HANDLE_API + pid, { signal });
+    const response = await fetch(HANDLE_API + pid, { signal: withTimeout(signal) });
     let json: HandleResponse | undefined;
     try {
       json = await response.json();
