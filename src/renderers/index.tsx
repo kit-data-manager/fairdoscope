@@ -7,7 +7,7 @@ import { DurationPreview, JsonPreview, LocalePreview } from "@/components/pid-wi
 import { parseDate } from "@/lib/typing/dates";
 import { isSpdxLicenseUrl } from "@/lib/typing/detect";
 import {knownProfiles, knownValues} from "@/lib/typing/known-types";
-import { handleUrl } from "@/lib/typing/pid-utils";
+import { handleUrl, isPidLike } from "@/lib/typing/pid-utils";
 import { inspectPid, resolveTypeInfo } from "@/lib/typing/inspect";
 import type { PidInspection } from "@/lib/types";
 import { stringifyValue } from "@/lib/utils";
@@ -144,6 +144,7 @@ function HandleValue({ value, type, onResolve }: ValueRendererProps) {
   const [inspection, setInspection] = useState<PidInspection | "error" | undefined>();
 
   useEffect(() => {
+    if (!isPidLike(pid)) return;
     let active = true;
     inspectPid(pid).then(
       (result) => active && setInspection(result),
@@ -155,6 +156,9 @@ function HandleValue({ value, type, onResolve }: ValueRendererProps) {
   }, [pid]);
 
   const text = knownValues[pid] ? knownValues[pid].name : pid;
+
+  // Not a handle: show it as plain text instead of linking it to hdl.handle.net.
+  if (!isPidLike(pid)) return <TextValue value={value} type={type} onResolve={onResolve} />;
 
   if (!inspection) {
     return (

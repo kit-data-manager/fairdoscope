@@ -3,7 +3,7 @@ import type { TypeInfo } from "../types";
 import { stringifyValue } from "../utils";
 import { parseDate } from "./dates";
 import { knownProfiles, knownTypes } from "./known-types";
-import { isResolvablePid } from "./pid-utils";
+import { isPidLike, isResolvablePid } from "./pid-utils";
 
 /**
  * Value type identification.
@@ -72,6 +72,7 @@ const PID_COMPONENT_MAPPING: Record<string, string> = {
 /** Extra checks for pid-component renderers whose quickCheck accepts degenerate input (e.g. a bare "P" as duration). */
 const PID_COMPONENT_GUARDS: Record<string, (value: string) => boolean> = {
   DurationType: (v) => /^P.*\d/.test(v),
+  HandleType: (v) => isPidLike(v),
 };
 
 const SPDX_URL = /^https?:\/\/spdx\.org\/licenses\/[\w.\-+]+\/?$/i;

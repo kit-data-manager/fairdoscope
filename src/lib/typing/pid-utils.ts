@@ -1,4 +1,5 @@
-const PID_REGEX = /^([0-9A-Za-z])+.([0-9A-Za-z])+\/([!-~])+$/;
+/** Handle prefix (`21.T11148`, `10320`, ...) and suffix. The dot is escaped: unescaped it matches any character, so `application/json` looked like a PID. */
+const PID_REGEX = /^[0-9][0-9A-Za-z]*(\.[0-9A-Za-z]+)*\/[!-~]+$/;
 const UNRESOLVABLE_PREFIX = /^(0$|0\.|HS_|10320$)/i;
 
 /** True if the text has the shape of a handle (`prefix/suffix`). */

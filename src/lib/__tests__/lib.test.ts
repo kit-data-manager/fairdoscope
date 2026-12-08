@@ -5,7 +5,7 @@ import { addChild, createGraph } from "../graph";
 import { classifyRecord } from "../typing/inspect";
 import { detect, registerDetector } from "../typing/detect";
 import { findPattern, parseLocations, typeInfoFromRegistryJson } from "../typing/dtr";
-import { isResolvablePid } from "../typing/pid-utils";
+import { isPidLike, isResolvablePid } from "../typing/pid-utils";
 import type { PidRecord } from "../types";
 
 function memoryStorage() {
@@ -23,6 +23,13 @@ describe("detection", () => {
   it("uses known types first", () => {
     expect(detect("https://x.org", ctx("21.T11148/b8457812905b83046284"))).toMatchObject({ renderer: "url", source: "known-type" });
     expect(detect("21.T11981/abc", ctx("21.T11148/4fe7cde52629b61e3b82")).renderer).toBe("handle");
+  });
+
+  it("does not treat MIME types or plain text as handles", () => {
+    expect(detect("application/json", ctx("genericObjectType")).renderer).not.toBe("handle");
+    expect(detect("text/plain", ctx("genericObjectType")).renderer).not.toBe("handle");
+    expect(isPidLike("application/json")).toBe(false);
+    expect(isPidLike("21.T11148/c83481d4bf467110e7c9")).toBe(true);
   });
 
   it("renders structured values as JSON even for link types", () => {
