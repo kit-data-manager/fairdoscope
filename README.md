@@ -51,20 +51,18 @@ To try the build locally, run `npx serve out`.
 
 ## Usage 
 
-<img src="/images/screenshot.png" alt="FAIR-DOscope"/>
-
-Using FAIR-DOscope is relatively straightforward. On the upper left you'll find an input field for typing in PIDs of FAIR DOs.
-After clicking the magnifying glass, the PID is resolved, its PID record is presented in the table on the lower left and the 
+Using FAIR-DOscope is relatively straightforward. On the top you'll find an input field for typing in PIDs of FAIR DOs.
+After clicking the Load button, the PID is resolved, its PID record is presented in the table to the left and the 
 PID graph of (directly) referenced FDOs is drawn to the right. 
 
 You may now click a single nodes in the PID graph to navigate to related FDOs. If new relationships are detected, the graph will
-be extended dynamically. Alternatively, opening FDO links (marked with a pointer icon) in the table will have the same effect. 
+be extended dynamically. Alternatively, opening FDO links (marked with a reload icon) in the table will have the same effect. 
 Other external links, e.g., links to data types, data, or other digital assets present as URL, are opened in a new browser tab.
 
-Last, but not least, For the PID record table you can switch between two modes:
+Last, but not least, for the PID record table you can switch between two modes:
 
-* Plain Record: Presents the PID record as received from the PID resolving service, which can be used for fast preview.
-* Interactive Record: Tries to render table cells according to the detected data type in the PID record.
+* Plain: Presents the PID record as received from the PID resolving service, which can be used for fast preview.
+* Interactive: Tries to render table cells according to the detected data type in the PID record.
 
 
 ## License
