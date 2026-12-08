@@ -2,7 +2,7 @@
 
 ![License](https://img.shields.io/github/license/kit-data-manager/fairdoscope.svg)
 
-<img src="/images/logo.png" alt="FAIR-DOscope" width="200"/>
+<img src="/src/assets/logo.png" alt="FAIR-DOscope" width="200"/>
 
 FAIR-DOscope is an easy-to-use, generic FAIR Digital Object viewer and browser accepting PIDs of FAIR DOs and 
 presenting the associated PID record in a graphical and user-friendly way. It offers a tabular view of the 
